@@ -11,24 +11,29 @@ class Solution {
         int[] dp = new int[n+1];
 
         //case 1 :- take first house, hence skip the last house
-        dp[0] = 0;
+        int p = 0;
+        int pp = 0;
         for(int i=1; i<=n-1; i++){
-            int skip = dp[i-1];
-            int take = nums[i-1] + ((i-2 >= 0) ? dp[i-2] : 0);
-            dp[i] = Math.max(skip, take);
+            int skip = p;
+            int take = nums[i-1] + pp;
+            int temp = Math.max(skip, take);
+            pp = p;
+            p = temp;
         }
-        int result1 = dp[n-1];
-        Arrays.fill(dp, 0);
+        int result1 = p;
+        // Arrays.fill(dp, 0);
 
         //case 2 :- Take second house, hence take the last house
-        dp[0] = 0;
-        dp[1] = 0;
+        p = 0;
+        pp = 0;
         for(int i=2; i<=n; i++){
-            int skip = dp[i-1];
-            int take = nums[i-1] + ((i-2 >= 0) ? dp[i-2] : 0);
-            dp[i] = Math.max(skip, take);
+            int skip = p;
+            int take = nums[i-1] + pp;
+            int temp = Math.max(skip, take);
+            pp = p;
+            p = temp;
         }
-        int result2 = dp[n];
+        int result2 = p;
         
         return Math.max(result1, result2);
     }
