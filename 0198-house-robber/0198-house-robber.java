@@ -1,5 +1,5 @@
 class Solution {
-    //Bottom up
+    //Constant space
     public int rob(int[] nums) {
         int n = nums.length;
         if(n == 1){
@@ -8,15 +8,18 @@ class Solution {
         if(n == 2){
             return Math.max(nums[0], nums[1]);
         }
-        int[] dp = new int[n+1];
-        dp[0] = 0;
-        dp[1] = nums[0];
+        
+        int pp = 0;
+        int p = nums[0];
         for(int i=2; i<=n; i++){
-            int take = nums[i-1] + dp[i-2];
-            int skip = dp[i-1];
-            dp[i] = Math.max(take, skip);
+            int take = nums[i-1] + pp;
+            int skip = p;
+            int temp = Math.max(take, skip);
+            pp = p;
+            p = temp;
+            
         }
-        return dp[n];
+        return p;
         
     }
 }
